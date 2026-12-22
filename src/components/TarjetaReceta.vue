@@ -1,6 +1,7 @@
 <script setup>
 // Tarjeta que muestra el resumen de una receta del catálogo.
-// Al pulsar "Ver receta" avisa al padre con el evento "abrir".
+// - Al pulsar "Ver receta" avisa al padre con el evento "abrir".
+// - Al pulsar el corazón avisa al padre con el evento "favorito".
 import { fondoCategoria, colorDificultad } from '../utils/estilos.js'
 
 const props = defineProps({
@@ -8,12 +9,20 @@ const props = defineProps({
     type: Object,
     required: true,
   },
+  esFavorita: {
+    type: Boolean,
+    default: false,
+  },
 })
 
-const emit = defineEmits(['abrir'])
+const emit = defineEmits(['abrir', 'favorito'])
 
 function abrirDetalle() {
   emit('abrir', props.receta)
+}
+
+function alternarFavorita() {
+  emit('favorito', props.receta.id)
 }
 </script>
 
@@ -23,10 +32,22 @@ function abrirDetalle() {
   >
     <!-- "Imagen" de la receta: emoji grande sobre degradado de su categoría -->
     <div
-      class="flex h-36 items-center justify-center bg-linear-to-br text-6xl"
+      class="relative flex h-36 items-center justify-center bg-linear-to-br text-6xl"
       :class="fondoCategoria(receta.categoria)"
     >
       <span aria-hidden="true">{{ receta.imagen }}</span>
+
+      <!-- Botón de favorita (estilo condicional según esFavorita) -->
+      <button
+        type="button"
+        @click="alternarFavorita"
+        :aria-pressed="esFavorita"
+        :aria-label="esFavorita ? 'Quitar de favoritas' : 'Añadir a favoritas'"
+        class="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full text-xl shadow transition duration-200 hover:scale-110 active:scale-95"
+        :class="esFavorita ? 'bg-red-50 ring-2 ring-red-300' : 'bg-white/90'"
+      >
+        {{ esFavorita ? '❤️' : '🤍' }}
+      </button>
     </div>
 
     <div class="flex flex-1 flex-col gap-3 p-4">

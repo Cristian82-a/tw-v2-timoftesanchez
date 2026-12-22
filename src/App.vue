@@ -1,7 +1,7 @@
 <script setup>
 // Componente raíz del recetario.
-// Carga las recetas del JSON, las filtra con un computed, las muestra en una rejilla
-// y abre el detalle de cada receta en un modal.
+// Carga las recetas del JSON, las filtra con un computed, las muestra en una rejilla,
+// abre el detalle en un modal y gestiona las recetas favoritas.
 import { ref, computed } from 'vue'
 import recetasJson from './data/recetas.json'
 import { coincideBusqueda, coincideFiltros, obtenerCategorias } from './utils/filtros.js'
@@ -19,22 +19,44 @@ const recetas = ref(recetasJson)
 const busqueda = ref('')
 const categoria = ref('Todas')
 const dificultad = ref('Todas')
+const soloFavoritas = ref(false)
+
+// Favoritas: lista con los id de las recetas marcadas
+const favoritas = ref([])
+
+function esFavorita(id) {
+  return favoritas.value.includes(id)
+}
+
+// Si la receta ya es favorita la quita; si no, la añade
+function alternarFavorita(id) {
+  if (esFavorita(id)) {
+    favoritas.value = favoritas.value.filter((idFavorita) => idFavorita !== id)
+  } else {
+    favoritas.value = [...favoritas.value, id]
+  }
+}
 
 // Categorías disponibles, sacadas del propio JSON
 const categorias = computed(() => obtenerCategorias(recetas.value))
 
-// Recetas que cumplen la búsqueda Y los filtros a la vez
+// Recetas que cumplen la búsqueda, los filtros y (si está activo) el de favoritas
 const recetasFiltradas = computed(() =>
   recetas.value.filter(
     (receta) =>
       coincideBusqueda(receta, busqueda.value) &&
-      coincideFiltros(receta, categoria.value, dificultad.value),
+      coincideFiltros(receta, categoria.value, dificultad.value) &&
+      (!soloFavoritas.value || esFavorita(receta.id)),
   ),
 )
 
 // Indica si hay algún filtro o búsqueda activos
 const hayFiltrosActivos = computed(
-  () => busqueda.value !== '' || categoria.value !== 'Todas' || dificultad.value !== 'Todas',
+  () =>
+    busqueda.value !== '' ||
+    categoria.value !== 'Todas' ||
+    dificultad.value !== 'Todas' ||
+    soloFavoritas.value,
 )
 
 // Vuelve a mostrar todas las recetas
@@ -42,6 +64,7 @@ function limpiarFiltros() {
   busqueda.value = ''
   categoria.value = 'Todas'
   dificultad.value = 'Todas'
+  soloFavoritas.value = false
 }
 
 // Estado del modal de detalle.
@@ -69,11 +92,13 @@ function cerrarDetalle() {
         <!-- Buscador con v-model (usa la prop modelValue y el evento update:modelValue) -->
         <Buscador v-model="busqueda" />
 
-        <!-- Filtros con dos v-model con nombre -->
+        <!-- Filtros con tres v-model con nombre -->
         <Filtros
           :categorias="categorias"
+          :total-favoritas="favoritas.length"
           v-model:categoria="categoria"
           v-model:dificultad="dificultad"
+          v-model:solo-favoritas="soloFavoritas"
         />
       </div>
 
@@ -101,9 +126,21 @@ function cerrarDetalle() {
           v-for="receta in recetasFiltradas"
           :key="receta.id"
           :receta="receta"
+          :es-favorita="esFavorita(receta.id)"
           @abrir="abrirDetalle"
+          @favorito="alternarFavorita"
         />
       </section>
+
+      <!-- Mensaje cuando se piden favoritas y no hay ninguna -->
+      <div
+        v-else-if="soloFavoritas && favoritas.length === 0"
+        class="mt-4 rounded-2xl border-2 border-dashed border-red-200 bg-white p-10 text-center"
+      >
+        <p class="text-4xl" aria-hidden="true">🤍</p>
+        <p class="mt-2 font-semibold">Todavía no tienes recetas favoritas</p>
+        <p class="text-sm text-stone-500">Pulsa el corazón de una receta para guardarla aquí.</p>
+      </div>
 
       <!-- Mensaje cuando ninguna receta coincide -->
       <div
@@ -135,9 +172,22 @@ function cerrarDetalle() {
       <!-- Slot por defecto: el detalle de la receta -->
       <DetalleReceta v-if="recetaSeleccionada" :receta="recetaSeleccionada" />
 
-      <!-- Slot "pie" -->
+      <!-- Slot "pie": favorita y cerrar -->
       <template #pie>
-        <div class="flex justify-end">
+        <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <button
+            v-if="recetaSeleccionada"
+            type="button"
+            @click="alternarFavorita(recetaSeleccionada.id)"
+            class="rounded-xl px-5 py-2 font-semibold transition"
+            :class="
+              esFavorita(recetaSeleccionada.id)
+                ? 'bg-red-500 text-white hover:bg-red-600'
+                : 'bg-red-50 text-red-700 hover:bg-red-100'
+            "
+          >
+            {{ esFavorita(recetaSeleccionada.id) ? '❤️ Quitar de favoritas' : '🤍 Añadir a favoritas' }}
+          </button>
           <button
             type="button"
             @click="cerrarDetalle"
