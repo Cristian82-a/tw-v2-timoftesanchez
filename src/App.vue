@@ -1,16 +1,20 @@
 <script setup>
 // Componente raíz del recetario.
 // Carga las recetas del JSON, las filtra con un computed, las muestra en una rejilla,
-// abre el detalle en un modal y gestiona las recetas favoritas.
-import { ref, computed } from 'vue'
+// abre el detalle en un modal y gestiona las recetas favoritas (guardadas en localStorage).
+import { ref, computed, watch } from 'vue'
 import recetasJson from './data/recetas.json'
 import { coincideBusqueda, coincideFiltros, obtenerCategorias } from './utils/filtros.js'
+import { leerDato, guardarDato } from './utils/almacenamiento.js'
 import Cabecera from './components/Cabecera.vue'
 import Buscador from './components/Buscador.vue'
 import Filtros from './components/Filtros.vue'
 import TarjetaReceta from './components/TarjetaReceta.vue'
 import Modal from './components/Modal.vue'
 import DetalleReceta from './components/DetalleReceta.vue'
+
+// Clave con la que se guardan las favoritas en localStorage
+const CLAVE_FAVORITAS = 'recetario-favoritas'
 
 // Lista de recetas (reactiva)
 const recetas = ref(recetasJson)
@@ -21,8 +25,14 @@ const categoria = ref('Todas')
 const dificultad = ref('Todas')
 const soloFavoritas = ref(false)
 
-// Favoritas: lista con los id de las recetas marcadas
-const favoritas = ref([])
+// Favoritas: lista con los id de las recetas marcadas.
+// Al arrancar se leen de localStorage (si no hay nada, empieza vacía).
+const favoritas = ref(leerDato(CLAVE_FAVORITAS, []))
+
+// Cada vez que cambian las favoritas, se guardan en localStorage
+watch(favoritas, (nuevasFavoritas) => {
+  guardarDato(CLAVE_FAVORITAS, nuevasFavoritas)
+})
 
 function esFavorita(id) {
   return favoritas.value.includes(id)
@@ -82,7 +92,6 @@ function cerrarDetalle() {
   modalAbierto.value = false
 }
 </script>
-
 <template>
   <div class="min-h-screen bg-amber-50 text-stone-800">
     <Cabecera :total="recetas.length" />
