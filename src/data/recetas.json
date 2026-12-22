@@ -1,0 +1,262 @@
+[
+  {
+    "id": 1,
+    "nombre": "Tortilla de patatas",
+    "imagen": "🥔",
+    "categoria": "Principales",
+    "tiempo": 40,
+    "dificultad": "Media",
+    "raciones": 4,
+    "ingredientes": [
+      { "nombre": "Patatas", "cantidad": 600, "unidad": "g" },
+      { "nombre": "Huevos", "cantidad": 6, "unidad": "ud" },
+      { "nombre": "Cebolla", "cantidad": 1, "unidad": "ud" },
+      { "nombre": "Aceite de oliva", "cantidad": 150, "unidad": "ml" },
+      { "nombre": "Sal", "cantidad": 5, "unidad": "g" }
+    ],
+    "pasos": [
+      "Pela y corta las patatas y la cebolla en láminas finas.",
+      "Fríelas a fuego medio en el aceite hasta que estén tiernas y escúrrelas.",
+      "Bate los huevos con la sal y mézclalos con las patatas.",
+      "Cuaja la mezcla en una sartén por los dos lados ayudándote de un plato."
+    ]
+  },
+  {
+    "id": 2,
+    "nombre": "Gazpacho andaluz",
+    "imagen": "🍅",
+    "categoria": "Entrantes",
+    "tiempo": 20,
+    "dificultad": "Fácil",
+    "raciones": 4,
+    "ingredientes": [
+      { "nombre": "Tomates maduros", "cantidad": 1000, "unidad": "g" },
+      { "nombre": "Pimiento verde", "cantidad": 1, "unidad": "ud" },
+      { "nombre": "Pepino", "cantidad": 1, "unidad": "ud" },
+      { "nombre": "Ajo", "cantidad": 1, "unidad": "diente" },
+      { "nombre": "Aceite de oliva", "cantidad": 60, "unidad": "ml" },
+      { "nombre": "Vinagre", "cantidad": 20, "unidad": "ml" }
+    ],
+    "pasos": [
+      "Lava y trocea los tomates, el pimiento, el pepino y el ajo.",
+      "Tritura todo con el aceite y el vinagre hasta que quede fino.",
+      "Cuela la mezcla, prueba de sal y enfría en la nevera al menos una hora."
+    ]
+  },
+  {
+    "id": 3,
+    "nombre": "Paella valenciana",
+    "imagen": "🥘",
+    "categoria": "Principales",
+    "tiempo": 60,
+    "dificultad": "Difícil",
+    "raciones": 4,
+    "ingredientes": [
+      { "nombre": "Arroz", "cantidad": 400, "unidad": "g" },
+      { "nombre": "Pollo", "cantidad": 500, "unidad": "g" },
+      { "nombre": "Conejo", "cantidad": 300, "unidad": "g" },
+      { "nombre": "Judía verde", "cantidad": 200, "unidad": "g" },
+      { "nombre": "Garrofón", "cantidad": 100, "unidad": "g" },
+      { "nombre": "Tomate rallado", "cantidad": 100, "unidad": "g" },
+      { "nombre": "Agua", "cantidad": 1200, "unidad": "ml" },
+      { "nombre": "Aceite de oliva", "cantidad": 60, "unidad": "ml" }
+    ],
+    "pasos": [
+      "Sofríe el pollo y el conejo en la paella con el aceite hasta dorarlos.",
+      "Añade la judía verde y el garrofón y rehoga unos minutos.",
+      "Incorpora el tomate rallado y después el agua; cuece 20 minutos.",
+      "Reparte el arroz, cuece 18 minutos sin remover y deja reposar 5 minutos."
+    ]
+  },
+  {
+    "id": 4,
+    "nombre": "Ensalada César",
+    "imagen": "🥗",
+    "categoria": "Entrantes",
+    "tiempo": 15,
+    "dificultad": "Fácil",
+    "raciones": 2,
+    "ingredientes": [
+      { "nombre": "Lechuga romana", "cantidad": 1, "unidad": "ud" },
+      { "nombre": "Pechuga de pollo", "cantidad": 250, "unidad": "g" },
+      { "nombre": "Pan", "cantidad": 60, "unidad": "g" },
+      { "nombre": "Queso parmesano", "cantidad": 30, "unidad": "g" },
+      { "nombre": "Salsa César", "cantidad": 60, "unidad": "ml" }
+    ],
+    "pasos": [
+      "Haz el pollo a la plancha y córtalo en tiras.",
+      "Tuesta el pan en dados para hacer picatostes.",
+      "Mezcla la lechuga con el pollo, los picatostes, el parmesano y la salsa."
+    ]
+  },
+  {
+    "id": 5,
+    "nombre": "Crema de calabaza",
+    "imagen": "🎃",
+    "categoria": "Entrantes",
+    "tiempo": 35,
+    "dificultad": "Fácil",
+    "raciones": 4,
+    "ingredientes": [
+      { "nombre": "Calabaza", "cantidad": 800, "unidad": "g" },
+      { "nombre": "Patata", "cantidad": 200, "unidad": "g" },
+      { "nombre": "Cebolla", "cantidad": 1, "unidad": "ud" },
+      { "nombre": "Caldo de verduras", "cantidad": 750, "unidad": "ml" },
+      { "nombre": "Nata para cocinar", "cantidad": 100, "unidad": "ml" }
+    ],
+    "pasos": [
+      "Pocha la cebolla picada en una olla con un poco de aceite.",
+      "Añade la calabaza y la patata en dados y cubre con el caldo.",
+      "Cuece 20 minutos, añade la nata y tritura hasta que quede cremosa."
+    ]
+  },
+  {
+    "id": 6,
+    "nombre": "Espaguetis carbonara",
+    "imagen": "🍝",
+    "categoria": "Principales",
+    "tiempo": 20,
+    "dificultad": "Media",
+    "raciones": 2,
+    "ingredientes": [
+      { "nombre": "Espaguetis", "cantidad": 200, "unidad": "g" },
+      { "nombre": "Panceta", "cantidad": 100, "unidad": "g" },
+      { "nombre": "Yemas de huevo", "cantidad": 3, "unidad": "ud" },
+      { "nombre": "Queso pecorino", "cantidad": 50, "unidad": "g" },
+      { "nombre": "Pimienta negra", "cantidad": 2, "unidad": "g" }
+    ],
+    "pasos": [
+      "Cuece los espaguetis en agua con sal hasta que estén al dente.",
+      "Dora la panceta en una sartén sin aceite.",
+      "Mezcla las yemas con el pecorino y la pimienta.",
+      "Fuera del fuego, une la pasta con la panceta y la mezcla de yemas."
+    ]
+  },
+  {
+    "id": 7,
+    "nombre": "Pollo al curry",
+    "imagen": "🍛",
+    "categoria": "Principales",
+    "tiempo": 45,
+    "dificultad": "Media",
+    "raciones": 4,
+    "ingredientes": [
+      { "nombre": "Pechuga de pollo", "cantidad": 600, "unidad": "g" },
+      { "nombre": "Leche de coco", "cantidad": 400, "unidad": "ml" },
+      { "nombre": "Cebolla", "cantidad": 1, "unidad": "ud" },
+      { "nombre": "Curry en polvo", "cantidad": 15, "unidad": "g" },
+      { "nombre": "Arroz basmati", "cantidad": 300, "unidad": "g" }
+    ],
+    "pasos": [
+      "Sofríe la cebolla picada y añade el pollo en dados.",
+      "Agrega el curry y remueve un minuto para que suelte el aroma.",
+      "Vierte la leche de coco y cuece 20 minutos a fuego suave.",
+      "Sirve con el arroz basmati cocido."
+    ]
+  },
+  {
+    "id": 8,
+    "nombre": "Tortitas americanas",
+    "imagen": "🥞",
+    "categoria": "Desayunos",
+    "tiempo": 25,
+    "dificultad": "Fácil",
+    "raciones": 4,
+    "ingredientes": [
+      { "nombre": "Harina", "cantidad": 200, "unidad": "g" },
+      { "nombre": "Leche", "cantidad": 250, "unidad": "ml" },
+      { "nombre": "Huevos", "cantidad": 2, "unidad": "ud" },
+      { "nombre": "Azúcar", "cantidad": 30, "unidad": "g" },
+      { "nombre": "Levadura química", "cantidad": 10, "unidad": "g" },
+      { "nombre": "Mantequilla", "cantidad": 30, "unidad": "g" }
+    ],
+    "pasos": [
+      "Mezcla la harina, el azúcar y la levadura.",
+      "Añade la leche, los huevos y la mantequilla derretida y bate sin grumos.",
+      "Cocina pequeñas porciones en una sartén caliente, por los dos lados."
+    ]
+  },
+  {
+    "id": 9,
+    "nombre": "Tostadas con aguacate",
+    "imagen": "🥑",
+    "categoria": "Desayunos",
+    "tiempo": 10,
+    "dificultad": "Fácil",
+    "raciones": 2,
+    "ingredientes": [
+      { "nombre": "Pan de molde", "cantidad": 4, "unidad": "rebanadas" },
+      { "nombre": "Aguacate", "cantidad": 1, "unidad": "ud" },
+      { "nombre": "Huevos", "cantidad": 2, "unidad": "ud" },
+      { "nombre": "Zumo de limón", "cantidad": 10, "unidad": "ml" }
+    ],
+    "pasos": [
+      "Tuesta las rebanadas de pan.",
+      "Machaca el aguacate con el zumo de limón y una pizca de sal.",
+      "Unta el aguacate en las tostadas y corona con un huevo a la plancha."
+    ]
+  },
+  {
+    "id": 10,
+    "nombre": "Bol de frutos rojos",
+    "imagen": "🫐",
+    "categoria": "Desayunos",
+    "tiempo": 10,
+    "dificultad": "Fácil",
+    "raciones": 1,
+    "ingredientes": [
+      { "nombre": "Frutos rojos congelados", "cantidad": 150, "unidad": "g" },
+      { "nombre": "Plátano", "cantidad": 1, "unidad": "ud" },
+      { "nombre": "Yogur natural", "cantidad": 125, "unidad": "g" },
+      { "nombre": "Granola", "cantidad": 30, "unidad": "g" }
+    ],
+    "pasos": [
+      "Tritura los frutos rojos con medio plátano y el yogur.",
+      "Sirve la mezcla en un bol.",
+      "Decora con el resto del plátano en rodajas y la granola."
+    ]
+  },
+  {
+    "id": 11,
+    "nombre": "Flan de huevo",
+    "imagen": "🍮",
+    "categoria": "Postres",
+    "tiempo": 60,
+    "dificultad": "Media",
+    "raciones": 6,
+    "ingredientes": [
+      { "nombre": "Leche", "cantidad": 500, "unidad": "ml" },
+      { "nombre": "Huevos", "cantidad": 4, "unidad": "ud" },
+      { "nombre": "Azúcar", "cantidad": 150, "unidad": "g" },
+      { "nombre": "Esencia de vainilla", "cantidad": 5, "unidad": "ml" }
+    ],
+    "pasos": [
+      "Haz un caramelo con 50 g de azúcar y repártelo en el molde.",
+      "Bate los huevos con el resto del azúcar, la leche y la vainilla.",
+      "Vierte la mezcla en el molde y hornea al baño maría 45 minutos a 180 °C.",
+      "Deja enfriar y desmolda."
+    ]
+  },
+  {
+    "id": 12,
+    "nombre": "Tarta de queso",
+    "imagen": "🍰",
+    "categoria": "Postres",
+    "tiempo": 70,
+    "dificultad": "Difícil",
+    "raciones": 8,
+    "ingredientes": [
+      { "nombre": "Queso crema", "cantidad": 500, "unidad": "g" },
+      { "nombre": "Nata para montar", "cantidad": 200, "unidad": "ml" },
+      { "nombre": "Huevos", "cantidad": 4, "unidad": "ud" },
+      { "nombre": "Azúcar", "cantidad": 150, "unidad": "g" },
+      { "nombre": "Harina", "cantidad": 20, "unidad": "g" }
+    ],
+    "pasos": [
+      "Precalienta el horno a 200 °C y forra un molde con papel de horno.",
+      "Bate el queso con el azúcar, añade los huevos de uno en uno y después la nata.",
+      "Incorpora la harina tamizada y vierte la mezcla en el molde.",
+      "Hornea 45 minutos, deja templar y enfría en la nevera."
+    ]
+  }
+]

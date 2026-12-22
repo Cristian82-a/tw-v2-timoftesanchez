@@ -1,23 +1,28 @@
 <script setup>
 // Componente raíz del recetario.
-// De momento solo comprueba que Tailwind CSS funciona.
+// Carga las recetas del JSON y las muestra en una rejilla responsive.
+import { ref } from 'vue'
+import recetasJson from './data/recetas.json'
+import Cabecera from './components/Cabecera.vue'
+import TarjetaReceta from './components/TarjetaReceta.vue'
+
+// Lista de recetas (reactiva)
+const recetas = ref(recetasJson)
 </script>
 
 <template>
   <div class="min-h-screen bg-amber-50 text-stone-800">
-    <header class="bg-linear-to-r from-orange-600 to-amber-500 text-white shadow">
-      <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
-        <h1 class="text-2xl font-bold sm:text-3xl">🍳 Recetario</h1>
-        <p class="mt-1 text-sm text-orange-50 sm:text-base">
-          Busca, filtra y guarda tus recetas favoritas
-        </p>
-      </div>
-    </header>
+    <Cabecera :total="recetas.length" />
 
     <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <p class="rounded-xl bg-white p-6 shadow-sm">
-        Tailwind CSS funciona correctamente ✅
-      </p>
+      <!-- Rejilla: 1 columna en móvil, 2 en tablet y 3 en escritorio -->
+      <section class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <TarjetaReceta
+          v-for="receta in recetas"
+          :key="receta.id"
+          :receta="receta"
+        />
+      </section>
     </main>
   </div>
 </template>
