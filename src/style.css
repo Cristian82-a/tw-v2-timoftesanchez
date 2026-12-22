@@ -1,1 +1,8 @@
 @import "tailwindcss";
+
+/* Oculta la X nativa del navegador en los campos de búsqueda,
+   porque el componente Buscador ya tiene su propio botón para borrar */
+input[type='search']::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
