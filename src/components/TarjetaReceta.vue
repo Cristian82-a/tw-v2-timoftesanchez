@@ -1,13 +1,20 @@
 <script setup>
 // Tarjeta que muestra el resumen de una receta del catálogo.
+// Al pulsar "Ver receta" avisa al padre con el evento "abrir".
 import { fondoCategoria, colorDificultad } from '../utils/estilos.js'
 
-defineProps({
+const props = defineProps({
   receta: {
     type: Object,
     required: true,
   },
 })
+
+const emit = defineEmits(['abrir'])
+
+function abrirDetalle() {
+  emit('abrir', props.receta)
+}
 </script>
 
 <template>
@@ -28,7 +35,7 @@ defineProps({
       </p>
       <h2 class="text-lg font-bold leading-tight">{{ receta.nombre }}</h2>
 
-      <div class="mt-auto flex flex-wrap items-center gap-2 text-sm">
+      <div class="flex flex-wrap items-center gap-2 text-sm">
         <span class="rounded-full bg-stone-100 px-2.5 py-0.5 text-stone-700">
           ⏱️ {{ receta.tiempo }} min
         </span>
@@ -42,6 +49,14 @@ defineProps({
           🍽️ {{ receta.raciones }}
         </span>
       </div>
+
+      <button
+        type="button"
+        @click="abrirDetalle"
+        class="mt-auto rounded-xl bg-orange-500 px-4 py-2 font-semibold text-white transition hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-300"
+      >
+        Ver receta →
+      </button>
     </div>
   </article>
 </template>

@@ -1,6 +1,7 @@
 <script setup>
 // Componente raíz del recetario.
-// Carga las recetas del JSON, las filtra con un computed y las muestra en una rejilla.
+// Carga las recetas del JSON, las filtra con un computed, las muestra en una rejilla
+// y abre el detalle de cada receta en un modal.
 import { ref, computed } from 'vue'
 import recetasJson from './data/recetas.json'
 import { coincideBusqueda, coincideFiltros, obtenerCategorias } from './utils/filtros.js'
@@ -8,6 +9,8 @@ import Cabecera from './components/Cabecera.vue'
 import Buscador from './components/Buscador.vue'
 import Filtros from './components/Filtros.vue'
 import TarjetaReceta from './components/TarjetaReceta.vue'
+import Modal from './components/Modal.vue'
+import DetalleReceta from './components/DetalleReceta.vue'
 
 // Lista de recetas (reactiva)
 const recetas = ref(recetasJson)
@@ -39,6 +42,21 @@ function limpiarFiltros() {
   busqueda.value = ''
   categoria.value = 'Todas'
   dificultad.value = 'Todas'
+}
+
+// Estado del modal de detalle.
+// La receta se guarda aparte para que su contenido no desaparezca
+// mientras se ejecuta la animación de cierre.
+const modalAbierto = ref(false)
+const recetaSeleccionada = ref(null)
+
+function abrirDetalle(receta) {
+  recetaSeleccionada.value = receta
+  modalAbierto.value = true
+}
+
+function cerrarDetalle() {
+  modalAbierto.value = false
 }
 </script>
 
@@ -83,6 +101,7 @@ function limpiarFiltros() {
           v-for="receta in recetasFiltradas"
           :key="receta.id"
           :receta="receta"
+          @abrir="abrirDetalle"
         />
       </section>
 
@@ -96,5 +115,38 @@ function limpiarFiltros() {
         <p class="text-sm text-stone-500">Prueba con otra búsqueda o cambia los filtros.</p>
       </div>
     </main>
+
+    <!-- Modal reutilizable: el contenido se le pasa por slots -->
+    <Modal
+      :abierto="modalAbierto"
+      :titulo="recetaSeleccionada?.nombre ?? ''"
+      @cerrar="cerrarDetalle"
+    >
+      <!-- Slot "cabecera" -->
+      <template #cabecera>
+        <div v-if="recetaSeleccionada">
+          <p class="text-xs font-semibold uppercase tracking-wide text-orange-600">
+            {{ recetaSeleccionada.categoria }}
+          </p>
+          <h2 class="text-xl font-bold sm:text-2xl">{{ recetaSeleccionada.nombre }}</h2>
+        </div>
+      </template>
+
+      <!-- Slot por defecto: el detalle de la receta -->
+      <DetalleReceta v-if="recetaSeleccionada" :receta="recetaSeleccionada" />
+
+      <!-- Slot "pie" -->
+      <template #pie>
+        <div class="flex justify-end">
+          <button
+            type="button"
+            @click="cerrarDetalle"
+            class="rounded-xl bg-stone-100 px-5 py-2 font-semibold text-stone-700 transition hover:bg-stone-200"
+          >
+            Cerrar
+          </button>
+        </div>
+      </template>
+    </Modal>
   </div>
 </template>
