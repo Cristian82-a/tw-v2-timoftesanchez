@@ -1,7 +1,8 @@
 <script setup>
 // Componente raíz del recetario.
 // Carga las recetas del JSON, las filtra con un computed, las muestra en una rejilla,
-// abre el detalle en un modal y gestiona las recetas favoritas (guardadas en localStorage).
+// abre el detalle en un modal, gestiona las favoritas (guardadas en localStorage)
+// y genera la lista de la compra con las favoritas.
 import { ref, computed, watch } from 'vue'
 import recetasJson from './data/recetas.json'
 import { coincideBusqueda, coincideFiltros, obtenerCategorias } from './utils/filtros.js'
@@ -12,6 +13,7 @@ import Filtros from './components/Filtros.vue'
 import TarjetaReceta from './components/TarjetaReceta.vue'
 import Modal from './components/Modal.vue'
 import DetalleReceta from './components/DetalleReceta.vue'
+import ListaCompra from './components/ListaCompra.vue'
 
 // Clave con la que se guardan las favoritas en localStorage
 const CLAVE_FAVORITAS = 'recetario-favoritas'
@@ -46,6 +48,11 @@ function alternarFavorita(id) {
     favoritas.value = [...favoritas.value, id]
   }
 }
+
+// Recetas completas que están marcadas como favoritas (para la lista de la compra)
+const recetasFavoritas = computed(() =>
+  recetas.value.filter((receta) => esFavorita(receta.id)),
+)
 
 // Categorías disponibles, sacadas del propio JSON
 const categorias = computed(() => obtenerCategorias(recetas.value))
@@ -91,10 +98,17 @@ function abrirDetalle(receta) {
 function cerrarDetalle() {
   modalAbierto.value = false
 }
+
+// Estado del modal de la lista de la compra (reutiliza el mismo componente Modal)
+const listaAbierta = ref(false)
 </script>
 <template>
   <div class="min-h-screen bg-amber-50 text-stone-800">
-    <Cabecera :total="recetas.length" />
+    <Cabecera
+      :total="recetas.length"
+      :total-favoritas="favoritas.length"
+      @abrir-lista="listaAbierta = true"
+    />
 
     <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <div class="flex flex-col gap-4">
@@ -162,7 +176,7 @@ function cerrarDetalle() {
       </div>
     </main>
 
-    <!-- Modal reutilizable: el contenido se le pasa por slots -->
+    <!-- Modal de detalle: el contenido se le pasa por slots -->
     <Modal
       :abierto="modalAbierto"
       :titulo="recetaSeleccionada?.nombre ?? ''"
@@ -206,6 +220,16 @@ function cerrarDetalle() {
           </button>
         </div>
       </template>
+    </Modal>
+
+    <!-- Modal de la lista de la compra: reutiliza el mismo componente Modal.
+         No pasa slot "cabecera", así que se usa el título por defecto (prop titulo). -->
+    <Modal
+      :abierto="listaAbierta"
+      titulo="🛒 Lista de la compra"
+      @cerrar="listaAbierta = false"
+    >
+      <ListaCompra :recetas="recetasFavoritas" />
     </Modal>
   </div>
 </template>
